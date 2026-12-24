@@ -88,6 +88,15 @@ section{padding:52px 0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.top,.links,.links a,.menu span{transition:none!important}}
 .links a{display:flex;align-items:center;gap:8px}
 .links i{width:18px;text-align:center;color:#9db6ff}
+.links{gap:6px}
+.links a{justify-content:center;line-height:1;padding:11px 16px;border-radius:10px}
+.links a i{color:#9db6ff;transition:color .25s,transform .25s}
+.links a:hover,.links a.active{box-shadow:none;background:#ffffff14}
+.links a.active{background:var(--blue)}
+.links a.active i{color:#fff}
+@media(hover:hover){.links a:hover i{transform:translateY(-2px);color:#fff}}
+@media(min-width:761px){.links a{transition:background .25s,opacity .25s}}
+@media(max-width:760px){.links{gap:6px}.links a{width:100%;padding:14px;border-bottom:0}}
 </style>
 </head>
 <body>
