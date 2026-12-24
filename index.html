@@ -65,9 +65,17 @@ footer{background:var(--navy);color:#b7c3da;text-align:center;padding:32px 0 84p
 .top{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:50px;height:50px;border-radius:50%;border:2px solid #fff;background:var(--blue);color:#fff;font-size:1.1rem;cursor:pointer;opacity:0;visibility:hidden;transition:.25s;z-index:20}
 .top.show{opacity:1;visibility:visible}
 @media(max-width:760px){
-.menu{display:block}
-.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;gap:0;padding:8px 20px 16px}
-.links.open{display:flex}.links a{padding:12px 0}
+.menu{display:grid;place-content:center;gap:6px}
+.menu span{display:block;width:24px;height:2px;border-radius:2px;background:#fff;transition:transform .35s cubic-bezier(.7,0,.2,1),opacity .2s}
+.menu[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.menu[aria-expanded="true"] span:nth-child(2){opacity:0;transform:scaleX(0)}
+.menu[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.links{position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;gap:0;padding:8px 20px 20px;border-radius:0 0 20px 20px;box-shadow:0 20px 40px #0006;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .45s cubic-bezier(.7,0,.2,1),visibility 0s .45s}
+.links.open{clip-path:inset(0 0 -60px 0);visibility:visible;transition:clip-path .45s cubic-bezier(.7,0,.2,1),visibility 0s}
+.links a{padding:13px 0;border-bottom:1px solid #ffffff14;opacity:0;transform:translateY(-12px);transition:opacity .2s,transform .2s}
+.links.open a{opacity:.75;transform:none;transition:opacity .35s var(--d),transform .35s var(--d)}
+.links.open a.active{opacity:1}
+.links a:nth-child(1){--d:.1s}.links a:nth-child(2){--d:.16s}.links a:nth-child(3){--d:.22s}.links a:nth-child(4){--d:.28s}
 .hero{padding:40px 0 56px;text-align:center}
 .hero .wrap,.about,.contact{grid-template-columns:1fr}
 .hero .wrap{gap:28px}
@@ -77,14 +85,14 @@ footer{background:var(--navy);color:#b7c3da;text-align:center;padding:32px 0 84p
 .hero .actions .btn{width:100%}
 section{padding:52px 0}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.top{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.top,.links,.links a,.menu span{transition:none!important}}
 </style>
 </head>
 <body>
 <header>
   <nav class="wrap">
     <a class="brand" href="#home"><img src="img/m.png" alt="">Mohamad Zaky</a>
-    <button class="menu" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    <button class="menu" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <div class="links">
       <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
     </div>
@@ -181,6 +189,9 @@ const nav = document.querySelector('.links');
 const toggleMenu = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); };
 menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
 nav.addEventListener('click', () => toggleMenu(false));
+
+addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(false); });
+document.addEventListener('click', e => { if (!e.target.closest('header')) toggleMenu(false); });
 
 const topBtn = document.querySelector('.top');
 addEventListener('scroll', () => topBtn.classList.toggle('show', scrollY > 400), { passive: true });
