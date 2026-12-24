@@ -86,6 +86,8 @@ footer{background:var(--navy);color:#b7c3da;text-align:center;padding:32px 0 84p
 section{padding:52px 0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.top,.links,.links a,.menu span{transition:none!important}}
+.links a{display:flex;align-items:center;gap:8px}
+.links i{width:18px;text-align:center;color:#9db6ff}
 </style>
 </head>
 <body>
@@ -94,7 +96,7 @@ section{padding:52px 0}
     <a class="brand" href="#home"><img src="img/m.png" alt="">Mohamad Zaky</a>
     <button class="menu" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <div class="links">
-      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      <a href="#about"><i class="fa-solid fa-user" aria-hidden="true"></i>About</a><a href="#skills"><i class="fa-solid fa-code" aria-hidden="true"></i>Skills</a><a href="#projects"><i class="fa-solid fa-folder-open" aria-hidden="true"></i>Projects</a><a href="#contact"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Contact</a>
     </div>
   </nav>
 </header>
