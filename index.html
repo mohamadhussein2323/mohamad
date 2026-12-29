@@ -97,6 +97,19 @@ section{padding:52px 0}
 @media(hover:hover){.links a:hover i{transform:translateY(-2px);color:#fff}}
 @media(min-width:761px){.links a{transition:background .25s,opacity .25s}}
 @media(max-width:760px){.links{gap:6px}.links a{width:100%;padding:14px;border-bottom:0}}
+
+/* ===== الأمواج البيضا تحت الهيرو ===== */
+.hero{position:relative;padding-bottom:170px}
+.waves{position:absolute;left:0;bottom:-1px;width:100%;height:130px;fill:#fff}
+.waves path{animation:wave 9s linear infinite}
+.waves path:nth-child(1){opacity:.2;animation-duration:18s}
+.waves path:nth-child(2){opacity:.4;animation-duration:13s;animation-direction:reverse;animation-delay:-3s}
+.waves path:nth-child(3){opacity:.65;animation-duration:11s;animation-delay:-5s}
+.waves path:nth-child(4){animation-duration:8s;animation-direction:reverse;animation-delay:-2s}
+@keyframes wave{to{transform:translateX(-1440px)}}
+#about{background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+@media(max-width:760px){.hero{padding-bottom:110px}.waves{height:80px}}
+@media(prefers-reduced-motion:reduce){.waves path{animation:none}}
 </style>
 </head>
 <body>
@@ -135,6 +148,12 @@ section{padding:52px 0}
     </div>
     <div class="portrait"><img src="img/mohamad2006.jpeg" alt="Mohamad Zaky"></div>
    </div>
+   <svg class="waves" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+     <path d="M0 35C240 70 480 70 720 35S1200 0 1440 35S1920 70 2160 35S2640 0 2880 35V120H0Z"/>
+     <path d="M0 52C240 84 480 84 720 52S1200 20 1440 52S1920 84 2160 52S2640 20 2880 52V120H0Z"/>
+     <path d="M0 68C240 96 480 96 720 68S1200 40 1440 68S1920 96 2160 68S2640 40 2880 68V120H0Z"/>
+     <path d="M0 88C240 113 480 113 720 88S1200 63 1440 88S1920 113 2160 88S2640 63 2880 88V120H0Z"/>
+   </svg>
   </div>
 
   <section id="about" class="wrap">
