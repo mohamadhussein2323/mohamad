@@ -253,6 +253,15 @@ form.sent>.success{display:grid;animation:pop .45s ease}
 :root[data-theme="dark"] .success .btn:not(:hover,:active,:focus-visible){color:#8aabff}
 @keyframes pop{from{opacity:0;transform:scale(.9)}}
 @media(prefers-reduced-motion:reduce){form.sent>.success{animation:none}}
+
+/* ===== العنوان العائم جوا الحقل ===== */
+.field{position:relative;display:block}
+.field :is(input,textarea){display:block;padding:24px 14px 8px}
+.field span{position:absolute;inset-inline-start:15px;top:16px;color:var(--muted);font-size:1rem;line-height:1.5;pointer-events:none;transition:top .2s,font-size .2s,color .2s}
+.field :is(input,textarea):is(:focus,:not(:placeholder-shown))+span,.field input:autofill+span{top:4px;font-size:.75rem}
+.field :is(input,textarea):focus+span{color:var(--blue)}
+:root[data-theme="dark"] .field :is(input,textarea):focus+span{color:#8aabff}
+@media(prefers-reduced-motion:reduce){.field span{transition:none}}
 </style>
 </head>
 <body>
@@ -342,9 +351,9 @@ form.sent>.success{display:grid;animation:pop .45s ease}
     <div class="contact">
       <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="185dc037-194e-4c11-88a9-e3d519ebc7c9">
-        <label>Name<input name="name" autocomplete="name" required></label>
-        <label>Email<input type="email" name="email" autocomplete="email" required></label>
-        <label>Message<textarea name="message" required></textarea></label>
+        <label class="field"><input name="name" autocomplete="name" placeholder=" " required><span>Name</span></label>
+        <label class="field"><input type="email" name="email" autocomplete="email" placeholder=" " required><span>Email</span></label>
+        <label class="field"><textarea name="message" placeholder=" " required></textarea><span>Message</span></label>
         <button class="btn solid">Send message</button>
         <p class="status" id="status" role="status"></p>
         <div class="success" id="success" role="status" tabindex="-1">
