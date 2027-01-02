@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="zE5FNoekH0TmQ7B-VBhigRtM9hBGSM6DSwAiU_XVZCg" />
 <title>Mohamad Zaky | Creative Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<script>
+// يطبّق الوضع المحفوظ قبل ما تنرسم الصفحة
+(() => {
+  let t; try { t = localStorage.getItem('theme'); } catch {}
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
 <link rel="shortcut icon" href="img/m.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
@@ -159,12 +167,42 @@ footer{text-align:left;padding:56px 0 calc(84px + env(safe-area-inset-bottom,0px
   .foot{grid-template-columns:1fr}
   .foot .brand,.foot .social{justify-content:center}
 }
+
+/* ===== الوضع الداكن والفاتح ===== */
+:root{--surface:#fff;color-scheme:light}
+:root[data-theme="dark"]{--bg:#0b1220;--surface:#101a2d;--card:#17233a;--ink:#eaf0fb;--muted:#a9b6cf;--line:#27354f;color-scheme:dark}
+#about{background:var(--surface);box-shadow:0 0 0 100vmax var(--surface)}
+.waves{fill:var(--surface)}
+:root[data-theme="dark"] :is(.skills i,.project small,.status){color:#8aabff}
+.tools{display:flex;gap:8px;margin-inline-start:auto;margin-inline-end:8px}
+.links{margin-inline-start:0}
+.tool{min-width:42px;height:42px;padding:0 10px;border:0;border-radius:10px;background:#ffffff14;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.tool:hover{background:var(--blue)}
+@media(min-width:761px){.tools{order:3;margin-inline:16px 0}.links{margin-inline-start:auto}}
+
+/* ===== العربي ===== */
+html[lang="ar"] body{font-family:Cairo,system-ui,sans-serif}
+html[lang="ar"] :is(h1,h2){letter-spacing:0;line-height:1.3}
+.top{right:auto;inset-inline-end:20px}
+@media(min-width:761px){footer{text-align:start}}
+
+/* ===== منيو الجوال بكامل الشاشة ===== */
+@media(max-width:760px){
+  .links{height:calc(100vh - 68px);height:calc(100dvh - 68px);justify-content:center;gap:12px;padding:24px 20px;border-radius:0;overflow-y:auto;box-shadow:none}
+  .links a{font-size:1.4rem;padding:18px;flex-shrink:0}
+  .links i{width:28px}
+  body.menu-open{overflow:hidden}
+}
 </style>
 </head>
 <body>
 <header>
   <nav class="wrap">
     <a class="brand" href="#home"><img src="img/m.png" alt="">Mohamad Zaky</a>
+    <div class="tools">
+      <button class="tool" id="langBtn" type="button">ع</button>
+      <button class="tool" id="themeBtn" type="button"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+    </div>
     <button class="menu" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <div class="links">
       <a href="#about"><i class="fa-solid fa-user" aria-hidden="true"></i>About</a><a href="#skills"><i class="fa-solid fa-code" aria-hidden="true"></i>Skills</a><a href="#projects"><i class="fa-solid fa-folder-open" aria-hidden="true"></i>Projects</a><a href="#contact"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Contact</a>
@@ -269,7 +307,7 @@ footer{text-align:left;padding:56px 0 calc(84px + env(safe-area-inset-bottom,0px
     <div>
       <h3>Get in touch</h3>
       <ul>
-        <li><a href="https://wa.me/970567203037" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>+970 567 203 037</a></li>
+        <li><a href="https://wa.me/970567203037" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><bdi dir="ltr">+970 567 203 037</bdi></a></li>
         <li><a href="#contact"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Send a message</a></li>
         <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Palestine</li>
       </ul>
@@ -297,7 +335,8 @@ document.querySelectorAll('[data-link]').forEach(a => {
 
 const menu = document.querySelector('.menu');
 const nav = document.querySelector('.links');
-const toggleMenu = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); };
+const toggleMenu = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); document.body.classList.toggle('menu-open', open); };
+matchMedia('(min-width:761px)').addEventListener('change', () => toggleMenu(false));
 menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
 nav.addEventListener('click', () => toggleMenu(false));
 
@@ -314,15 +353,15 @@ form.addEventListener('submit', async e => {
   e.preventDefault();
   const button = form.querySelector('button');
   button.disabled = true;
-  statusEl.textContent = 'Sending…';
+  statusEl.textContent = t('Sending…');
   try {
     const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
     const data = await res.json();
     if (!data.success) throw new Error();
     form.reset();
-    statusEl.textContent = 'Your message has been sent.';
+    statusEl.textContent = t('Your message has been sent.');
   } catch {
-    statusEl.textContent = 'The message was not sent. Please try again.';
+    statusEl.textContent = t('The message was not sent. Please try again.');
   }
   button.disabled = false;
 });
@@ -334,6 +373,68 @@ const observer = new IntersectionObserver(entries => {
   });
 }, { rootMargin: '-40% 0px -55% 0px' });
 document.querySelectorAll('#home, section').forEach(s => observer.observe(s));
+
+// ===== اللغات: النص الإنجليزي : ترجمته =====
+const ar = {
+  'Mohamad Zaky':'محمد زكي',
+  'About':'من أنا','Skills':'المهارات','Projects':'المشاريع','Contact':'تواصل',
+  'Creative Developer in Palestine':'مطوّر مبدع في فلسطين',
+  'I build digital experiences from concept to deployment, across frontend and backend.':'أبني تجارب رقمية من الفكرة حتى الإطلاق، في الواجهات الأمامية والخلفية.',
+  'View projects':'شاهد المشاريع','Contact me':'تواصل معي',
+  'About me':'نبذة عني',
+  'With a strong foundation in both frontend and backend technologies, I enjoy crafting clean, efficient and scalable code. My goal is to bridge the gap between design and technical implementation.':'بأساس قوي في تقنيات الواجهات الأمامية والخلفية، أستمتع بكتابة كود نظيف وفعّال وقابل للتوسع. هدفي أن أربط بين التصميم والتنفيذ التقني.',
+  'When I’m not coding, you can find me exploring new tech trends, contributing to open source, or designing interfaces in Figma.':'عندما لا أكتب الكود، أستكشف أحدث التقنيات، أو أساهم في المصادر المفتوحة، أو أصمم الواجهات في Figma.',
+  'Tech stack':'التقنيات','Frontend':'الواجهة الأمامية','Backend':'الواجهة الخلفية','Databases':'قواعد البيانات','Tools':'الأدوات',
+  'Sharaya Driving School':'مدرسة الشعراوية لتعليم السياقة',
+  'Website for Sharaya driving school.':'موقع مدرسة الشعراوية لتعليم السياقة.',
+  'Kasher':'كاشير',
+  'A modern e-commerce solution built with a focus on user experience and performance.':'حل تجارة إلكترونية حديث يركّز على تجربة المستخدم والأداء.',
+  'Visit site':'زيارة الموقع','Source code':'الكود المصدري',
+  'Get in touch':'تواصل معي',
+  'I’m available for freelance work and full-time positions.':'متاح للعمل الحر والوظائف بدوام كامل.',
+  'Name':'الاسم','Email':'البريد الإلكتروني','Message':'الرسالة','Send message':'إرسال الرسالة',
+  'Creative Developer in Palestine. I build digital experiences from concept to deployment.':'مطوّر مبدع في فلسطين. أبني تجارب رقمية من الفكرة حتى الإطلاق.',
+  'Quick links':'روابط سريعة','Send a message':'أرسل رسالة','Palestine':'فلسطين',
+  'Mohamad Zaky. All rights reserved.':'محمد زكي. جميع الحقوق محفوظة.',
+  'Sending…':'جارٍ الإرسال…',
+  'Your message has been sent.':'تم إرسال رسالتك.',
+  'The message was not sent. Please try again.':'لم تُرسل الرسالة. حاول مرة أخرى.'
+};
+let lang = 'en';
+try { lang = localStorage.getItem('lang') || 'en'; } catch {}
+const t = text => lang === 'ar' ? ar[text] || text : text;
+const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+
+const texts = [];
+const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+while (walker.nextNode()) {
+  const node = walker.currentNode, key = node.nodeValue.trim();
+  if (ar[key]) texts.push({ node, key, full: node.nodeValue });
+}
+
+const langBtn = document.getElementById('langBtn');
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  texts.forEach(({ node, key, full }) => node.nodeValue = full.replace(key, t(key)));
+  document.title = lang === 'ar' ? 'محمد زكي | مطوّر مبدع' : 'Mohamad Zaky | Creative Developer';
+  langBtn.textContent = lang === 'ar' ? 'EN' : 'ع';
+  langBtn.setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
+}
+langBtn.addEventListener('click', () => { lang = lang === 'ar' ? 'en' : 'ar'; save('lang', lang); applyLang(); });
+applyLang();
+
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeBtn.firstElementChild.className = 'fa-solid ' + (theme === 'dark' ? 'fa-sun' : 'fa-moon');
+  themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Light mode' : 'Dark mode');
+}
+themeBtn.addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  save('theme', theme); applyTheme(theme);
+});
+applyTheme(document.documentElement.dataset.theme);
 </script>
 </body>
 </html>
