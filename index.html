@@ -272,6 +272,20 @@ html{scrollbar-color:#2456e6 #0a1930}
 /* ===== روابط الفوتر بجانب بعض ===== */
 .foot ul{display:flex;flex-wrap:wrap;gap:8px 20px}
 @media(max-width:760px){.foot ul{justify-content:center}}
+
+/* ===== الفوتر على الجوال: القسمين بجانب بعض ===== */
+@media(max-width:760px){
+  .foot{grid-template-columns:1fr 1fr;gap:28px 16px}
+  .foot>div:first-child{grid-column:1/-1}
+  .foot>div:not(:first-child){text-align:start;font-size:.88rem}
+  .foot ul{flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:10px}
+}
+
+/* ===== أيقونات السوشال بالفوتر بسطر واحد (جوال) ===== */
+@media(max-width:760px){
+  .foot .social{flex-wrap:nowrap;gap:6px}
+  .foot .social a{width:min(44px,calc((100vw - 76px) / 7))}
+}
 </style>
 </head>
 <body>
