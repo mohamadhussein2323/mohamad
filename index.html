@@ -262,6 +262,9 @@ form.sent>.success{display:grid;animation:pop .45s ease}
 .field :is(input,textarea):focus+span{color:var(--blue)}
 :root[data-theme="dark"] .field :is(input,textarea):focus+span{color:#8aabff}
 @media(prefers-reduced-motion:reduce){.field span{transition:none}}
+
+/* ===== أنيميشن تبديل الوضع ===== */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 </style>
 </head>
 <body>
@@ -513,7 +516,13 @@ function applyLang() {
   langBtn.textContent = lang === 'ar' ? 'EN' : 'ع';
   langBtn.setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
 }
-langBtn.addEventListener('click', () => { lang = lang === 'ar' ? 'en' : 'ar'; save('lang', lang); applyLang(); });
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+langBtn.addEventListener('click', () => {
+  lang = lang === 'ar' ? 'en' : 'ar'; save('lang', lang); applyLang();
+  if (calm.matches) return;
+  langBtn.animate([{ transform: 'rotateY(0) scale(1)' }, { transform: 'rotateY(180deg) scale(1.2)' }, { transform: 'rotateY(360deg) scale(1)' }], { duration: 600, easing: 'ease-in-out' });
+  document.querySelector('main').animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: 'ease-out' });
+});
 applyLang();
 
 const themeBtn = document.getElementById('themeBtn');
@@ -524,7 +533,21 @@ function applyTheme(theme) {
 }
 themeBtn.addEventListener('click', () => {
   const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  save('theme', theme); applyTheme(theme);
+  save('theme', theme);
+  const change = () => {
+    applyTheme(theme);
+    if (!calm.matches) themeBtn.firstElementChild.animate([{ transform: 'rotate(-180deg) scale(0)' }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.3,1.6,.5,1)' });
+  };
+  if (!document.startViewTransition || calm.matches) return change();
+  // دائرة بتكبر من مكان الزر
+  const r = themeBtn.getBoundingClientRect();
+  const x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(change).ready.then(() => {
+    document.documentElement.animate(
+      { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+      { duration: 700, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' });
+  });
 });
 applyTheme(document.documentElement.dataset.theme);
 
