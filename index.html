@@ -126,6 +126,39 @@ section{padding:52px 0}
   .hero .actions{margin:20px 0 0}
   .portrait{width:min(340px,100%,calc((100vh - 220px) * .8))}
 }
+
+/* ===== الجوال: الأمواج تبين من أول ما تفتح ===== */
+@media(max-width:760px){
+  .hero{min-height:calc(100vh - 68px);min-height:calc(100svh - 68px);display:flex;flex-direction:column;justify-content:center;padding:12px 0 66px}
+  .hero .wrap{gap:12px}
+  .hero br{display:none}
+  .portrait{width:min(180px,45vw);width:min(180px,45vw,19svh)}
+  h1{font-size:clamp(2rem,10vw,2.8rem)}
+  .hero .social{margin-top:8px;gap:8px;flex-wrap:nowrap}
+  .hero .social a{width:40px;height:40px}
+  .role{font-size:1.05rem;margin:8px 0 4px}
+  .hero p{font-size:.92rem;line-height:1.6}
+  .hero .actions{margin:12px 0 0;gap:10px}
+  .hero .actions .btn{width:auto;flex:1;min-height:44px;padding:0 10px}
+  .waves{height:60px}
+}
+
+/* ===== الفوتر ===== */
+footer{text-align:left;padding:56px 0 calc(84px + env(safe-area-inset-bottom,0px))}
+.foot{display:grid;grid-template-columns:1.6fr 1fr 1.2fr;gap:32px}
+.foot h3{color:#fff;font-size:1rem;margin-bottom:12px}
+.foot .brand{color:#fff;margin-bottom:12px}
+.foot ul{list-style:none;display:grid;gap:8px}
+.foot ul a:hover{color:#fff}
+.foot ul i{width:24px;color:#9db6ff}
+.foot .social{margin-top:18px}
+.foot .social a{color:#fff}
+.copy{border-top:1px solid #ffffff1f;margin-top:36px;padding-top:20px;text-align:center;font-size:.9rem}
+@media(max-width:760px){
+  footer{text-align:center}
+  .foot{grid-template-columns:1fr}
+  .foot .brand,.foot .social{justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -215,11 +248,40 @@ section{padding:52px 0}
     </div>
   </section>
 </main>
-<footer>© 2026 Mohamad Zaky</footer>
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="#home"><img src="img/m.png" alt="">Mohamad Zaky</a>
+      <p>Creative Developer in Palestine. I build digital experiences from concept to deployment.</p>
+      <div class="social">
+        <a href="https://wa.me/970567203037" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://www.facebook.com/mohamad.hussein.346490" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/mohamad4_4zaky" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@mohamadzaky05" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://www.linkedin.com/in/mohamad-zaky-309762400/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://github.com/mohamadhussein2323" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      </div>
+    </div>
+    <div>
+      <h3>Quick links</h3>
+      <ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li></ul>
+    </div>
+    <div>
+      <h3>Get in touch</h3>
+      <ul>
+        <li><a href="https://wa.me/970567203037" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>+970 567 203 037</a></li>
+        <li><a href="#contact"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Send a message</a></li>
+        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Palestine</li>
+      </ul>
+    </div>
+  </div>
+  <p class="wrap copy">© <span id="year">2027</span> Mohamad Zaky. All rights reserved.</p>
+</footer>
 
 <button class="top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 
 <script>
+document.getElementById('year').textContent = new Date().getFullYear();
 // ===== حط روابط مشاريعك هون بين علامتي التنصيص =====
 const projectLinks = {
   driving: { live: 'https://sharawiyya.com/', code: 'https://sharawiyya.com/' },
