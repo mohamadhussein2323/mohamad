@@ -193,6 +193,35 @@ html[lang="ar"] :is(h1,h2){letter-spacing:0;line-height:1.3}
   .links i{width:28px}
   body.menu-open{overflow:hidden}
 }
+
+/* ===== مسافة بين الاسم وأيقونات التواصل ===== */
+.hero h1{margin-bottom:22px}
+@media(max-width:760px){.hero h1{margin-bottom:10px}}
+
+/* ===== هوفر الأزرار: كاسة مي بتتعبى ===== */
+.btn,.social a,.tool{position:relative;overflow:hidden;isolation:isolate;--water:var(--blue);transition:color .3s,border-color .3s}
+.btn.solid{--water:#0ea5e9}
+:is(.btn,.social a,.tool)::before{content:"";position:absolute;z-index:-1;left:-75%;top:calc(100% + 40px);width:250%;aspect-ratio:1;border-radius:43%;background:var(--water);transition:top .7s ease}
+@keyframes water{to{transform:rotate(360deg)}}
+@media(hover:hover){
+  :is(.btn[href],button.btn,.social a,.tool):hover{color:#fff;filter:none}
+  .btn[href]:hover,button.btn:hover{border-color:var(--water)}
+  .social a:hover{background:#ffffff14}
+  .tool:hover{background:#ffffff14}
+  :is(.btn[href],button.btn,.social a,.tool):hover::before{top:-40px;animation:water 4s linear infinite}
+}
+:is(.btn[href],button.btn,.social a,.tool):is(:active,:focus-visible){color:#fff}
+:is(.btn[href],button.btn,.social a,.tool):is(:active,:focus-visible)::before{top:-40px;animation:water 4s linear infinite}
+@media(prefers-reduced-motion:reduce){:is(.btn,.social a,.tool)::before{animation:none!important;transition:none}}
+
+/* ===== أمواج الوضع الداكن ===== */
+:root[data-theme="dark"] .waves path:nth-child(1){fill:#38bdf8;opacity:.22}
+:root[data-theme="dark"] .waves path:nth-child(2){fill:#3b82f6;opacity:.35}
+:root[data-theme="dark"] .waves path:nth-child(3){fill:#2456e6;opacity:.6}
+:root[data-theme="dark"] .waves path:nth-child(4){fill:var(--surface);stroke:#6d93ff;stroke-width:2px;vector-effect:non-scaling-stroke}
+
+/* ===== وضع فاتح مريح للعين ===== */
+:root:not([data-theme="dark"]){--bg:#e8ebf1;--surface:#edf0f5;--card:#f6f7fa;--ink:#1f2b40;--muted:#4d5a70;--line:#d5dbe6}
 </style>
 </head>
 <body>
@@ -239,7 +268,7 @@ html[lang="ar"] :is(h1,h2){letter-spacing:0;line-height:1.3}
      <path d="M0 35C240 70 480 70 720 35S1200 0 1440 35S1920 70 2160 35S2640 0 2880 35V120H0Z"/>
      <path d="M0 52C240 84 480 84 720 52S1200 20 1440 52S1920 84 2160 52S2640 20 2880 52V120H0Z"/>
      <path d="M0 68C240 96 480 96 720 68S1200 40 1440 68S1920 96 2160 68S2640 40 2880 68V120H0Z"/>
-     <path d="M0 88C240 113 480 113 720 88S1200 63 1440 88S1920 113 2160 88S2640 63 2880 88V120H0Z"/>
+     <path d="M0 88C240 113 480 113 720 88S1200 63 1440 88S1920 113 2160 88S2640 63 2880 88V130H0Z"/>
    </svg>
   </div>
 
