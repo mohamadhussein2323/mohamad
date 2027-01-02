@@ -287,6 +287,20 @@ footer{padding:56px 0 calc(88px + env(safe-area-inset-bottom,0px))}
   .foot .social a{width:min(44px,calc((100vw - 76px) / 7))}
   .copy{margin-top:28px}
 }
+
+/* ===== زر اللغة ===== */
+#langBtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 14px;border-radius:999px;border:1.5px solid #6d93ff80;background:linear-gradient(135deg,#2456e640,#38bdf826);font-size:.85rem}
+#langBtn i{color:#8fd3ff;font-size:1.05rem;transition:transform .6s}
+@media(hover:hover){#langBtn:hover{border-color:#38bdf8}#langBtn:hover i{transform:rotate(180deg);color:#fff}}
+
+/* ===== أزرار المشاريع ===== */
+.project .btn{white-space:nowrap;border-radius:999px}
+.project .btn:not(.solid){border-color:#2456e666;background:#2456e614}
+@media(max-width:760px){
+  .project .actions{gap:10px;flex-wrap:nowrap}
+  .project .btn{flex:1 1 0;min-width:0;min-height:48px;padding:0 8px;gap:7px;font-size:clamp(.8rem,3.7vw,.95rem)}
+  .project .btn.solid{box-shadow:0 8px 18px #2456e64d}
+}
 </style>
 </head>
 <body>
@@ -299,7 +313,7 @@ footer{padding:56px 0 calc(88px + env(safe-area-inset-bottom,0px))}
   <nav class="wrap">
     <a class="brand" href="#home"><img src="img/m.png" alt="">Mohamad Zaky</a>
     <div class="tools">
-      <button class="tool" id="langBtn" type="button">ع</button>
+      <button class="tool" id="langBtn" type="button"><i class="fa-solid fa-globe" aria-hidden="true"></i><span>AR</span></button>
       <button class="tool" id="themeBtn" type="button"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
     </div>
     <button class="menu" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -361,11 +375,11 @@ footer{padding:56px 0 calc(88px + env(safe-area-inset-bottom,0px))}
     <div class="projects">
       <article class="project">
         <img src="img/sh.png" alt="Sharaya driving school website">
-        <div><h3>Sharaya Driving School</h3><p>Website for Sharaya driving school.</p><small>React, Node.js, MongoDB</small><p class="actions"><a class="btn solid" data-link="driving.live">Visit site</a><a class="btn" data-link="driving.code">Source code</a></p></div>
+        <div><h3>Sharaya Driving School</h3><p>Website for Sharaya driving school.</p><small>React, Node.js, MongoDB</small><p class="actions"><a class="btn solid" data-link="driving.live"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>Visit site</a><a class="btn" data-link="driving.code"><i class="fa-solid fa-code" aria-hidden="true"></i>Source code</a></p></div>
       </article>
       <article class="project">
         <img src="img/kasher.png" alt="Kasher project">
-        <div><h3>Kasher</h3><p>A modern e-commerce solution built with a focus on user experience and performance.</p><small>PHP, MySQL, JavaScript</small><p class="actions"><a class="btn solid" data-link="kasher.live">Visit site</a><a class="btn" data-link="kasher.code">Source code</a></p></div>
+        <div><h3>Kasher</h3><p>A modern e-commerce solution built with a focus on user experience and performance.</p><small>PHP, MySQL, JavaScript</small><p class="actions"><a class="btn solid" data-link="kasher.live"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>Visit site</a><a class="btn" data-link="kasher.code"><i class="fa-solid fa-code" aria-hidden="true"></i>Source code</a></p></div>
       </article>
     </div>
   </section>
@@ -535,7 +549,7 @@ function applyLang() {
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   texts.forEach(({ node, key, full }) => node.nodeValue = full.replace(key, t(key)));
   document.title = lang === 'ar' ? 'محمد زكي | مطوّر مبدع' : 'Mohamad Zaky | Creative Developer';
-  langBtn.textContent = lang === 'ar' ? 'EN' : 'ع';
+  langBtn.querySelector('span').textContent = lang === 'ar' ? 'EN' : 'AR';
   langBtn.setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
 }
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
