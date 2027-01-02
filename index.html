@@ -111,6 +111,21 @@ section{padding:52px 0}
 #about{background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
 @media(max-width:760px){.hero{padding-bottom:110px}.waves{height:80px}}
 @media(prefers-reduced-motion:reduce){.waves path{animation:none}}
+
+/* ===== الهيرو بطول الشاشة عشان الأمواج تبين من أول ما تفتح ===== */
+@media(min-width:761px){
+  .hero{
+    min-height:calc(100vh - 68px);
+    min-height:calc(100svh - 68px); /* 68px = ارتفاع الهيدر */
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:16px 0 130px; /* 130px = ارتفاع الأمواج */
+  }
+  h1{font-size:clamp(2.5rem,min(7vw,11vh),4.6rem)}
+  .hero .actions{margin:20px 0 0}
+  .portrait{width:min(340px,100%,calc((100vh - 220px) * .8))}
+}
 </style>
 </head>
 <body>
